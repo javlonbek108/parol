@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Parol generatori</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      padding: 40px;
+      background-color: #f0f0f0;
+    }
+
+    .konteyner {
+      width: 320px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #parol {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      border: 2px solid #00529F;
+      border-radius: 5px;
+    }
+
+    .sozlama {
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #00529F;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="konteyner">
+    <h1>🔐 Parol generatori</h1>
+
+    <input type="text" id="parol" readonly>
+
+    <div class="sozlama">
+      <label>Uzunligi: <span id="uzunlikMatn">12</span></label><br>
+      <input type="range" id="uzunlik" min="4" max="20" value="12">
+    </div>
+
+    <div class="sozlama">
+      <input type="checkbox" id="raqamlar" checked>
+      <label for="raqamlar">Raqamlar (0-9)</label>
+    </div>
+
+    <div class="sozlama">
+      <input type="checkbox" id="belgilar" checked>
+      <label for="belgilar">Maxsus belgilar (!@#$)</label>
+    </div>
+
+    <button onclick="parolYaratish()">Yangi parol yaratish</button>
+  </div>
+
+  <script>
+    let uzunlikInput = document.getElementById("uzunlik");
+    let uzunlikMatn = document.getElementById("uzunlikMatn");
+
+    uzunlikInput.oninput = function() {
+      uzunlikMatn.innerText = uzunlikInput.value;
+    };
+
+    function parolYaratish() {
+      let harflar = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let raqamlar = "0123456789";
+      let belgilar = "!@#$%^&*()";
+
+      let barchaBelgilar = harflar;
+
+      if (document.getElementById("raqamlar").checked) {
+        barchaBelgilar = barchaBelgilar + raqamlar;
+      }
+
+      if (document.getElementById("belgilar").checked) {
+        barchaBelgilar = barchaBelgilar + belgilar;
+      }
+
+      let uzunlik = Number(uzunlikInput.value);
+      let yangiParol = "";
+
+      for (let i = 0; i < uzunlik; i++) {
+        let tasodifiyIndex = Math.floor(Math.random() * barchaBelgilar.length);
+        yangiParol = yangiParol + barchaBelgilar[tasodifiyIndex];
+      }
+
+      document.getElementById("parol").value = yangiParol;
+    }
+
+    parolYaratish();
+  </script>
+
+</body>
+</html>
